@@ -9,7 +9,7 @@ listaProfessores = [davi, erica, gisele]
 tabela_horario = [0,1,2,3,4,5]
 
 
-
+#Funções
 def porNaTabela(dia, horario, professor):
     tabela_horario[dia.value, horario] = professor
 
