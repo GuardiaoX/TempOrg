@@ -6,7 +6,7 @@ davi = Professor("Davi", [[Dias.SEGUNDA, [3,4,5]], [Dias.TERCA, [0,1,2]]], [601]
 erica = Professor("Erica", [[Dias.TERCA, [0,1,2,3,4,5]], [Dias.QUARTA, [0,1,2]]], [601], Materia.MATEMATICA,[],2)
 
 listaProfessores = [davi, erica, gisele]
-tabelaHorario = [0, 1, 2, 3, 4, 5]
+tabelaHorario = [0, 1, 2, 3, 4]
 
 
 #Funções
@@ -16,13 +16,12 @@ def sortAlgo():
 
     for i, dias in enumerate(tabelaHorario):
         for professor in listaProfessores:
-            if len(professor.hrsdisp) >= i:
-                for j,horario in enumerate(professor.hrsdisp[i][1]):
-                    if hasattr(horario[j], "nome"):
-                        continue
-                    else:
-                        listaProfessores[i][j] = professor
-
+            for day in professor.hrsdisp:
+                if i == day[0].value:
+                    for j, horario in enumerate(day[1]):
+                        if not hasattr(tabelaHorario[i][j], "nome"):
+                            print(i,j, professor.nome)
+                            tabelaHorario[i][j] = professor
 
 def porNaTabela(dia, horario, professor):
     tabelaHorario[dia.value, horario] = professor
@@ -34,20 +33,20 @@ def inciaTabela():
 def desenhaTabela():
     print('entrei')
 
-    for tabela in tabelaHorario:
+    for i, tabela in enumerate(tabelaHorario):
         dia = tabela
 
-        for i, professor in enumerate(tabela):
+        for j, professor in enumerate(tabela):
             if hasattr(professor, "nome"):
-                dia[i] = professor.nome
+                dia[j] = professor.nome
             else:
-                dia[i] = "******"
+                dia[j] = "******"
 
         print(dia[0], dia[1], dia[2], dia[3], dia[4])
 
 
 inciaTabela()
 sortAlgo()
-#desenhaTabela()
+desenhaTabela()
 
 
